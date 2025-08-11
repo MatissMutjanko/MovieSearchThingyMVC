@@ -17,7 +17,7 @@
         public string Awards { get; set; }
         public string Poster { get; set; }
         public string ImdbRating { get; set; }
-        public string ImdbID { get; set; }
+        public string imdbID { get; set; }
         public string Type { get; set; }
         public string Response { get; set; }
         public string Error { get; set; }
