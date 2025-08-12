@@ -1,8 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
+﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 namespace MovieSearchThingyMVC.Controllers
 {
@@ -13,7 +14,6 @@ namespace MovieSearchThingyMVC.Controllers
         {
             _jwtKey = config["Jwt:Key"];
         }
-
         public IActionResult Index()
         {
             return View();
@@ -35,13 +35,21 @@ namespace MovieSearchThingyMVC.Controllers
                 var token = tokenHandler.CreateToken(tokenDescriptor);
                 var tokenString = tokenHandler.WriteToken(token);
 
-                // Set token in cookie
-                Response.Cookies.Append("jwt_token", tokenString, new CookieOptions { HttpOnly = true });
+                Response.Cookies.Append("jwt_token", tokenString, new CookieOptions
+                {
+                    HttpOnly = true,
+                    Secure = true,  
+                    SameSite = SameSiteMode.Strict,
+                    Expires = DateTime.UtcNow.AddHours(1)
+                });
 
                 return Json(new { success = true });
             }
+
             return Json(new { success = false, message = "Invalid credentials" });
         }
+
+
 
         [HttpPost]
         public IActionResult Logout()
