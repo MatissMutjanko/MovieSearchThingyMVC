@@ -1,11 +1,9 @@
-﻿@using MovieSearchThingyMVC.Services
-@inject IConfiguration Configuration
+﻿@inject IConfiguration Configuration
 @{
     ViewData["Title"] = "Home Page";
 
     var jwtToken = Context.Request.Cookies["jwt_token"];
-    var secretKey = Configuration["Jwt:Key"];
-    var isLoggedIn = JwtHelper.ValidateToken(jwtToken, secretKey);
+    var isLoggedIn = !string.IsNullOrEmpty(jwtToken);
 }
 
 @if (!isLoggedIn)
